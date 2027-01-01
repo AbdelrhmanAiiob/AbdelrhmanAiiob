@@ -167,8 +167,8 @@ flowchart LR
 
 <table>
 <tr>
-<td width="50%"><img src="assets/playerhub-board.png" alt="PlayerHub order board" /></td>
-<td width="50%"><img src="assets/playerhub-dashboard-dark.png" alt="PlayerHub team dashboard in the dark theme" /></td>
+<td width="50%"><img src="assets/playerhub-orders-light.png" alt="PlayerHub order board" /></td>
+<td width="50%"><img src="assets/playerhub-overview-dark.png" alt="PlayerHub team dashboard in the dark theme" /></td>
 </tr>
 <tr>
 <td align="center"><sub>The live order board</sub></td>
@@ -183,7 +183,7 @@ flowchart LR
 <td align="center"><sub>The directory of 346 marketplaces</sub></td>
 </tr>
 <tr>
-<td colspan="2"><img src="assets/playerhub-assistant-dark.png" alt="PlayerHub AI assistant creating an order" /></td>
+<td colspan="2"><img src="assets/playerhub-chat-dark.png" alt="PlayerHub AI assistant creating an order" /></td>
 </tr>
 <tr>
 <td colspan="2" align="center"><sub>The AI assistant beside the order board</sub></td>
