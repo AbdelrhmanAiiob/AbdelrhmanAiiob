@@ -40,7 +40,7 @@ I build backend systems and the products on top of them. I take a project from t
 | :-- | :-- |
 | **Backend** | Python, Django, Django REST Framework, service layers, background jobs, REST design |
 | **Data** | PostgreSQL (tuning, indexes, query audits), Redis caching, SQLite for local work |
-| **Frontend** | React, TypeScript, Vite, TanStack Query, Tailwind CSS, Django templates |
+| **Frontend** | React, TypeScript, server-side rendering with React Router, Vite, TanStack Query, Tailwind CSS |
 | **Infrastructure** | Linux VPS, Nginx reverse proxy, Gunicorn, Cloudflare (DNS, SSL, security), Docker basics |
 | **AI** | Claude (Anthropic), Gemini and Groq APIs, tool calling, structured output, prompt and model design, provider fallback |
 | **Quality** | Django test suites, Playwright end-to-end, N+1 audits, security review |
@@ -49,28 +49,37 @@ I build backend systems and the products on top of them. I take a project from t
 
 ## Featured projects
 
-### [RadioNabra](https://radionabra.com): articles and audio streaming platform
+### [RadioNabra](https://radionabra.com): podcasts and writing platform
 
-> **Role:** Solo backend and infrastructure lead, end-to-end delivery &nbsp;·&nbsp; **Repository:** private, commercial client project
+> **Role:** Solo full-stack developer, from the data model to the server &nbsp;·&nbsp; **Repository:** private, commercial client project
 
-A production platform for publishing cultural articles and streaming podcasts, built for availability, security and an easy back office.
+An Arabic platform where people listen to podcast programs and read stories and articles, and where the team publishes its own work. It started on Django templates, and is now a React site on a Django API.
 
-- **Core:** the data layer, business logic and API endpoints in **Python and Django**.
-- **Public features:** podcast episodes with an audio player, written articles, site-wide search across both, related-content suggestions, a light and dark theme, about and contact pages, and a responsive layout.
-- **Database:** a secured **PostgreSQL** production instance with strict `.env` isolation.
-- **Deployment:** **Linux VPS** with **Gunicorn** behind an **Nginx** reverse proxy.
-- **Security and uptime:** **Cloudflare** for DNS, SSL termination and traffic filtering, keeping the platform at 99.9% uptime.
-- **Back office:** a custom `django-unfold` dashboard so the content team can publish without a developer.
-- **Front end:** the backend connected to the template layer, with responsive pages on mobile.
+- **Front end:** **React 19** and **TypeScript**, rendered on the server with **React Router**, right to left, with a light and dark theme and a **Three.js** microphone on the home page.
+- **Listening and reading:** an audio player that keeps playing between pages and remembers where you stopped, and a reading mode with its own font, size and paper colour.
+- **Accounts:** members sign in with an email or Google, save episodes and articles into playlists, comment and get notifications.
+- **Studio:** publishers upload audio and write in a rich text editor, a manager reviews before anything goes live, and a guided tour explains it the first time.
+- **API:** **Django REST Framework** on **PostgreSQL**, with roles, rate limits, cleaned HTML, and images and audio made lighter on upload.
+- **Search engines:** complete pages in the first response, structured data, a sitemap, and descriptions written automatically.
+- **Server:** a 1 GB **Linux VPS** with **Nginx**, **Gunicorn** and **Node.js** behind **Cloudflare**, updated with one command.
+- **Tested:** 58 backend tests, and every page opened on twelve screen sizes, from small phones to tablets.
 
 <table>
 <tr>
 <td width="50%"><img src="assets/radionabra-home.png" alt="RadioNabra home page" /></td>
-<td width="50%"><img src="assets/radionabra-search.png" alt="RadioNabra search results" /></td>
+<td width="50%"><img src="assets/radionabra-episodes.png" alt="RadioNabra episodes in the dark theme" /></td>
 </tr>
 <tr>
 <td align="center"><sub>Home page</sub></td>
-<td align="center"><sub>Search results</sub></td>
+<td align="center"><sub>Episodes in the dark theme</sub></td>
+</tr>
+<tr>
+<td><img src="assets/radionabra-phone.png" alt="RadioNabra on a phone" /></td>
+<td><img src="assets/radionabra-studio.png" alt="Adding an episode in the RadioNabra studio" /></td>
+</tr>
+<tr>
+<td align="center"><sub>On a phone</sub></td>
+<td align="center"><sub>The studio, with a demo account</sub></td>
 </tr>
 </table>
 
