@@ -107,9 +107,9 @@ Helps you decide what to watch tonight, by browsing or by talking to an AI assis
 
 ### PlayerHub: order tracking and operations platform
 
-> **Role:** Backend and full-stack developer &nbsp;·&nbsp; **Repository:** private, built for a company
+> **Role:** Main developer, working with one other developer &nbsp;·&nbsp; **Repository:** private, built for a company
 
-A team uses it every day to follow digital-goods orders from the first message to delivery. Profit, shifts, seller performance and disputes live in one place instead of five spreadsheets and a chat app.
+A team uses it every day to follow digital-goods orders from the sale to delivery. Profit, shifts, seller performance and disputes live in one place instead of five spreadsheets and a chat app.
 
 <table>
 <tr>
@@ -118,10 +118,11 @@ A team uses it every day to follow digital-goods orders from the first message t
 **Backend**
 - Django 6 and DRF on PostgreSQL with Redis caching
 - Every write goes through a service layer that records a history entry, and deletes are soft
+- Sales read from the marketplaces' own APIs, followed until they finish and matched to the purchase made for them
 - Per-order fee and profit breakdown by marketplace
-- A 30-minute seller edit window, then manager approval
+- Every order counts at the second it was sold, in shares, bonuses, payroll and the closing
 - Time-tracking sync that starts, pauses and ends shifts automatically, within seconds
-- A six-part share of the team per seller, daily and weekly bonuses with manager review, and monthly payroll
+- A seven-part share of the team per seller, daily and weekly bonuses with manager review, and monthly payroll
 - Encrypted credentials vault
 
 </td>
@@ -129,11 +130,11 @@ A team uses it every day to follow digital-goods orders from the first message t
 
 **Frontend and AI**
 - React 19 and TypeScript with TanStack Query
-- Live order board, drawers, voice notes and a chat for each order
-- Claude Haiku 5.5 for the assistant, Gemini on Vertex AI for voice, switchable with one setting
+- Order board with game cards or a fast table, a page for each order, and a sidebar that fits each role
+- An assistant on Claude or Gemini, switchable with one setting
 - Tool calling over the team's own data, plus a separate assistant for disputes
 - Dashboards for any date range, with every fee and every part of a share shown step by step
-- Guided rules tour covering ten marketplaces
+- Guided rules tour covering eleven marketplaces
 
 </td>
 </tr>
@@ -147,20 +148,22 @@ flowchart LR
     S --> P[(PostgreSQL)]
     S --> R[(Redis)]
     S --> H[History log]
-    D --> C[Claude Haiku 5.5]
-    D --> G[Gemini on Vertex AI: voice]
+    D --> C[Claude]
+    D --> G[Gemini on Vertex AI]
+    M[Marketplace APIs] --> S
     D --> T[Time-tracking sync]
     T --> S
 ```
 
 **More features:**
-- Order workflow: a live board with stages and filters, a per-order timeline, a delivery screen, items orders with quantities, a client directory with bulk actions, per-order chat with resume codes, and voice notes.
-- AI assistant: creates and edits orders from chat messages and pasted screenshots, fills purchases and extra buyer payments from a screenshot or text, calls tools over real order data with every change confirmed first, and has a separate mode for dispute and refund chats. It runs on Claude, with Gemini for voice notes and as a fallback.
+- Order workflow: a live board with stages and filters, a per-order timeline, a delivery screen, items orders with quantities, a keyword matcher that ranks live offers to find a replacement account, a client directory with bulk actions, per-order chat with resume codes, and voice notes.
+- AI assistant: creates and edits orders from chat messages and pasted screenshots, fills purchases and extra buyer payments from a screenshot or text, calls tools over real order data with every change confirmed first, and has a separate mode for dispute and refund chats. It runs on Claude or Gemini, and Gemini writes down the voice notes.
 - Shifts: clock-in sync starts, pauses and ends shifts automatically, with long-break tracking and an end-of-shift alert.
-- Money: per-order marketplace fee and profit breakdown, extra payments on one order, dashboards for any day, month or range filtered by shift, a closing and review page that ranks the sellers, and Excel exports in the accountant's own layout.
-- Control: owner and employee roles, a 30-minute seller edit window with manager approval, an encrypted credentials vault with a lockout and audit log, and a guided rules tour for ten marketplaces.
+- Reports: pages for the business and the website, filled from the orders, Google Analytics, Search Console, Microsoft Clarity and Bing.
+- Money: per-order marketplace fee and profit breakdown, extra payments on one order, dashboards for any day, month or range filtered by shift, a closing and review page that ranks the sellers, and Google Sheets exports in the accountant's own layout.
+- Control: roles, a switch for each part of the app per person, two-step sign-in for the owner, every edit kept on the order's timeline, an encrypted credentials vault with a lockout and audit log, and a guided rules tour for eleven marketplaces.
 
-**Tested:** backend tests for every rule, Playwright end-to-end tests on desktop and phone, and query-count tests that keep N+1 queries out.
+**Tested:** 3,500 backend tests, 288 Playwright end-to-end tests on desktop and phone, and query-count tests that keep N+1 queries out.
 
 <table>
 <tr>
@@ -172,14 +175,22 @@ flowchart LR
 <td align="center"><sub>Team dashboard in the dark theme</sub></td>
 </tr>
 <tr>
+<td><img src="assets/playerhub-order.png" alt="PlayerHub order page" /></td>
+<td><img src="assets/playerhub-sites-dark.png" alt="PlayerHub sites directory in the dark theme" /></td>
+</tr>
+<tr>
+<td align="center"><sub>An order from sale to delivery</sub></td>
+<td align="center"><sub>The directory of 346 marketplaces</sub></td>
+</tr>
+<tr>
 <td colspan="2"><img src="assets/playerhub-assistant-dark.png" alt="PlayerHub AI assistant creating an order" /></td>
 </tr>
 <tr>
-<td colspan="2" align="center"><sub>The AI assistant creating an order from a chat message, with the board updating beside it</sub></td>
+<td colspan="2" align="center"><sub>The AI assistant beside the order board</sub></td>
 </tr>
 </table>
 
-<sub>The screenshots use demo data, not real orders, and the assistant answer in the screenshot is a scripted test reply.</sub>
+<sub>The screenshots use demo data, not real orders, and the assistant chat in the screenshot is a written sample.</sub>
 
 <br/>
 
